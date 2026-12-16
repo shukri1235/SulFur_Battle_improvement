@@ -38,7 +38,7 @@ public class LocalizationManager {
                 foreach (var line in lines) {
                     if (string.IsNullOrWhiteSpace(line) || line.StartsWith("#")) continue;
 
-                    var token = line.Split('=', 2);
+                    var token = line.Split(new[] { '=' }, 2);
                     if (token.Length == 2) {
                         localizationText[token[0].Trim()] = token[1].Trim();
                     }

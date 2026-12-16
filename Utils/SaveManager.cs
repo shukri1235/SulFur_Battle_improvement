@@ -90,7 +90,7 @@ public static class SaveManager {
 
     private static void RoundUp(Traverse traverse) {
         if (traverse.GetValue() is float value) {
-            traverse.SetValue(MathF.Round(value, 2));
+            traverse.SetValue((float)Math.Round(value, 2));
         }
     }
     

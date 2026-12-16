@@ -60,19 +60,19 @@ public class WindowAttackFeedback : WindowBase{
     }
 
     private void SetIndicatorVolume(float value) {
-        data.indicatorVolume = MathF.Round(value, 2);
+        data.indicatorVolume = (float)Math.Round(value, 2);
     }
     
     private void SetIndicatorDistance(float value) {
-        data.indicatorDistance = MathF.Round(value, 2);
+        data.indicatorDistance = (float)Math.Round(value, 2);
     }
     
     private void SetIndicatorDistanceFar(float value) {
-        data.indicatorDistanceFar = MathF.Round(value, 2);
+        data.indicatorDistanceFar = (float)Math.Round(value, 2);
     }
     
     private void SetIndicatorDistanceHeadshoot(float value) {
-        data.indicatorDistanceHeadShoot = MathF.Round(value, 2);
+        data.indicatorDistanceHeadShoot = (float)Math.Round(value, 2);
     }
     
     private void SetHitColor(Color color) {
@@ -89,15 +89,15 @@ public class WindowAttackFeedback : WindowBase{
     }
     
     private void SetKillMessageVolume(float value) {
-        data.messageVolume = MathF.Round(value, 2);
+        data.messageVolume = (float)Math.Round(value, 2);
     }
 
     private void TestKillMessage() {
-        PluginInstance<MessageController>.Instance.OnEnemyKill("Enemy Name#" + Random.RandomRangeInt(0, 10)
-            , "Weapon Name#" + Random.RandomRangeInt(0, 10)
-            , Random.RandomRangeInt(0, 10).ToString()
-            , Random.RandomRangeInt(0, 10) < 5
-            , Random.RandomRangeInt(0, 10) < 5);
-        PluginInstance<MessageController>.Instance.OnEnemyHit("Bullet Damage Type#" + Random.RandomRangeInt(0, 10), Random.RandomRangeInt(0, 100));
+        PluginInstance<MessageController>.Instance.OnEnemyKill("Enemy Name#" + Random.Range(0, 10)
+            , "Weapon Name#" + Random.Range(0, 10)
+            , Random.Range(0, 10).ToString()
+            , Random.Range(0, 10) < 5
+            , Random.Range(0, 10) < 5);
+        PluginInstance<MessageController>.Instance.OnEnemyHit("Bullet Damage Type#" + Random.Range(0, 10), Random.Range(0, 100));
     }
 }
