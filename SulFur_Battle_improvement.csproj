@@ -60,6 +60,14 @@
       <HintPath>$(SulfurDir)\Sulfur_Data\Managed\Unity.RenderPipelines.Universal.Runtime.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="PerfectRandom.Sulfur.Core">
+      <HintPath>$(SulfurDir)\Sulfur_Data\Managed\PerfectRandom.Sulfur.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PerfectRandom.Sulfur.Gameplay">
+      <HintPath>$(SulfurDir)\Sulfur_Data\Managed\PerfectRandom.Sulfur.Gameplay.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
 </Project>
