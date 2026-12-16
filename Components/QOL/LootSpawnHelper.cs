@@ -24,18 +24,28 @@ public class LootSpawnHelper : PluginInstance<LootSpawnHelper> {
         keptItems.opened = true;
     }
 
-    private IEnumerator SpawnWeapon(List<InventoryData> weapons, Transform transform) {
-        
+        private IEnumerator SpawnWeapon(List<InventoryData> weapons, Transform transform) {
         foreach (var item in weapons) {
-            var itemDef = StaticInstance<LootManager>.Instance.GetItem(item.identifier);
-            item.attachments = RandomDeleteElement(item.attachments, data.attachmentChance);
-            item.enchantments = RandomDeleteElement(item.enchantments, data.enchantmentChance);
-            item.caliber = RandomDeleteElement(new []{item.caliber}, data.barrelChance)[0];
+            // Converts data saved by older mod versions (text names) to the new ids
+            InventoryData.HANDLE_LEGACY(item);
+
+            var itemDef = item.id.GetAsset();
+            if (itemDef == null) {
+                Plugin.LoggingInfo("Dead protection: no item found for " + item.id);
+                continue;
+            }
+
+            item.attachmentIds = RandomDeleteElement(item.attachmentIds, data.attachmentChance);
+            item.enchantmentIds = RandomDeleteElement(item.enchantmentIds, data.enchantmentChance);
+
+            // Losing the barrel puts the weapon back on its default caliber
+            if (itemDef is WeaponSO weaponDef && Random.Range(0f, 1f) < data.barrelChance) {
+                item.caliberId = weaponDef.caliber;
+            }
 
             var room = StaticInstance<GameManager>.Instance.PlayerUnit.currentRoom;
-            
-            // var pickUp = StaticInstance<LootManager>.Instance.SpawnItem(itemDef, new Vector3(transform.position.x, transform.position.y, transform.position.z + 0.08f), LootSpawnBehaviour.None, false);
-            var pickUp = StaticInstance<InteractionManager>.Instance.SpawnPickup(
+
+            StaticInstance<InteractionManager>.Instance.SpawnPickup(
                 new Vector3(transform.position.x, transform.position.y, transform.position.z + 0.08f),
                 false,
                 itemDef,
@@ -45,6 +55,20 @@ public class LootSpawnHelper : PluginInstance<LootSpawnHelper> {
                 0.75f);
             yield return new WaitForSeconds(1f);
         }
+    }
+
+    private T[] RandomDeleteElement<T>(T[] array, float chance) {
+        if (array == null) return null;
+        var list = new List<T>(array);
+
+        foreach (var element in array) {
+            var num = Random.Range(0f, 1f);
+            Plugin.LoggingInfo("Rolling for " + element + " with chance " + chance + " got " + num);
+            if (num < chance) {
+                list.Remove(element);
+            }
+        }
+        return list.ToArray();
     }
     
     private string[] RandomDeleteElement(string[] array, float chance) {
