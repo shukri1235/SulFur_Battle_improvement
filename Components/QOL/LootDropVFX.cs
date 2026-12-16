@@ -3,6 +3,7 @@ using System.Collections;
 using BattleImprove;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
 public class LootDropVFX : MonoBehaviour{
