@@ -15,7 +15,8 @@ public class WindowHotkey : WindowBase {
     protected override void Init() {
         window = UWindow.Begin(i18n.GetText("Hotkey.title"));
         var data = DataManager.VersionData;
-        label = window.Label(i18n.GetText("Hotkey.current") + " " + data.menuKey.ToString());
+        label = new UWindowControls.WLabel(i18n.GetText("Hotkey.current") + " " + data.menuKey.ToString());
+        window.Add(label);
         StartPosition(350, 350);
         
         base.Init();
@@ -30,11 +31,7 @@ public class WindowHotkey : WindowBase {
         if (needInput) {
             Event e = Event.current;
             if (e.isKey) {
-                key = e.keyCode;
-                var info = typeof(UWindowControls.WLabel).GetField("DisplayedString", BindingFlags.NonPublic | BindingFlags.Instance);
-                if (info != null) {
-                    info.SetValue(label,i18n.GetText("Hotkey.current") + " " + key.ToString());
-                }
+                label.DisplayedString = i18n.GetText("Hotkey.current") + " " + key.ToString();
             }
         }
     }

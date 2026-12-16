@@ -23,7 +23,8 @@ public class WindowAttackFeedback : WindowBase{
         window.Width += 50;
         StartPosition(310, 100);
 
-        label = window.Label(i18n.GetText("AttackFeedback.resource") + ":" + resourcePack);
+        label = new UWindowControls.WLabel(i18n.GetText("AttackFeedback.resource") + ":" + resourcePack);
+        window.Add(label);
         window.Button("Reload", (ReloadPrefab));
         window.Space();
         
@@ -53,10 +54,7 @@ public class WindowAttackFeedback : WindowBase{
             PrefabManager.LoadAttackFeedbackPrefab();
         }
         
-        var info = typeof(UWindowControls.WLabel).GetField("DisplayedString", BindingFlags.NonPublic | BindingFlags.Instance);
-        if (info != null) {
-            info.SetValue(label, i18n.GetText("AttackFeedback.resource") + ":" + resourcePack);
-        }
+        label.DisplayedString = i18n.GetText("AttackFeedback.resource") + ":" + resourcePack;
     }
 
     private void SetIndicatorVolume(float value) {
