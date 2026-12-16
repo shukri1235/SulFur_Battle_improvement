@@ -34,14 +34,6 @@ public class KillStreakController : MonoBehaviour {
                 streakCounter.text = "";
             }
         }
-        
-#if DEBUG
-        if (Input.GetKeyDown(KeyCode.Alpha3)) {
-            this.AddKillStreak();
-        } else if (Input.GetKeyDown(KeyCode.Alpha4)) {
-            Enumerable.Range(0,10).ToList().ForEach(x => this.AddKillStreak());
-        }
-#endif
     }
 
     public void ResetTimer() {

@@ -78,6 +78,14 @@
       <HintPath>$(SulfurDir)\Sulfur_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="EasySave3">
+      <HintPath>$(SulfurDir)\Sulfur_Data\Managed\EasySave3.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(SulfurDir)\Sulfur_Data\Managed\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
 </Project>

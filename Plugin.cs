@@ -52,7 +52,7 @@ public class Plugin : BaseUnityPlugin {
     }
 
     private IEnumerator InitPluginGameobject() {
-        while (!SulfurSave.Imp.initialized || !PrefabManager.IsLoaded) {
+        while (!PrefabManager.IsLoaded) {
             LoggingInfo("Waiting for game to load...");
             yield return new WaitForSeconds(1f);
         }

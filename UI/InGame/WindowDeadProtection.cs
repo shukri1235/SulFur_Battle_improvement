@@ -30,18 +30,18 @@ public class WindowDeadProtection : WindowBase{
     }
     
     private void OnDurabilityChange(float value) {
-        data.weaponDurability = MathF.Round(value, 2);
+        data.weaponDurability = (float)Math.Round(value, 2);
     }
     
     private void OnAttachmentChange(float value) {
-        data.attachmentChance = MathF.Round(value, 2);
+        data.attachmentChance = (float)Math.Round(value, 2);
     }
     
     private void OnEnchantmentChange(float value) {
-        data.enchantmentChance = MathF.Round(value, 2);
+        data.enchantmentChance = (float)Math.Round(value, 2);
     }
     
     private void OnBarrelChange(float value) {
-        data.barrelChance = MathF.Round(value, 2);
+        data.barrelChance = (float)Math.Round(value, 2);
     }
 }

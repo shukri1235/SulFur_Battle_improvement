@@ -3,6 +3,7 @@ using BattleImprove.UI.InGame;
 using BattleImprove.Utils;
 using PerfectRandom.Sulfur.Core;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UrGUI.UWindow;
 
 namespace BattleImprove.Components;
@@ -24,9 +25,18 @@ public class MenuController : PluginInstance<MenuController> {
     }
     
     public void Update() {
-        if(Input.GetKeyDown(menuKey)) {
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        if (keyboard[ToInputSystemKey(menuKey)].wasPressedThisFrame) {
             ToggleMenu();
         }
+    }
+
+    // The menu key is saved as a Unity KeyCode, but the Input System has its own Key list.
+    // Most names are the same (F1, A, Space...); anything that doesn't match fallback to F1.
+    private static Key ToInputSystemKey(KeyCode keyCode) {
+        return System.Enum.TryParse(keyCode.ToString(), out Key key) && key != Key.None ? key : Key.F1;
     }
     
     public void ResetWindow() {
@@ -80,8 +90,8 @@ public class MenuController : PluginInstance<MenuController> {
     public void Pause(bool state) {
         var manager = StaticInstance<GameManager>.Instance;
         if (manager == null) return;
-        manager.ModifyCursorState(GameManager.ControllerLockState.Paused, state);
-        manager.ModifyControllerLock(GameManager.ControllerLockState.Paused, state);
+        manager.ModifyCursorState(LockStatePadlock.Paused, state);
+        manager.ModifyControllerLock(LockStatePadlock.Paused, state);
     }
     
     public void OpenSubWindow(string name, bool closeCurrent = true) {

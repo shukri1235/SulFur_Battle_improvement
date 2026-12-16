@@ -11,10 +11,6 @@ public static class SaveManager {
     public static void LoadSaveFile() {
         try {
             
-            if (ES3.KeyExists("CmPlugin", SulfurSave.Imp.saveSettings)) {
-                TransferSaveData();
-            } 
-            
             if (ES3.FileExists(SaveFileName)) {
                 LoadAll();
             } else {
@@ -68,30 +64,6 @@ public static class SaveManager {
     
     public static void SaveDeadProtectionData(bool reset = false) {
         ES3.Save("DeadProtection", DataManager.DeadProtectionData, SaveManager.SaveFileName);
-    }
-
-    private static void TransferSaveData() {
-        Plugin.LoggingInfo("Save data found in the vanilla save file, transfers it to the new file...");
-        var dataDict = SulfurSave.Imp.Load("CmPlugin", new Dictionary<string, PluginData>());
-        ES3.DeleteKey("CmPlugin", SulfurSave.Imp.saveSettings);
-
-        var data1 = dataDict["BattleImprove"] as PluginData.Version;
-        Traverse.IterateFields(data1, RoundUp);
-        ES3.Save("BattleImprove", data1, SaveManager.SaveFileName);
-        
-        var data2 = dataDict["AttackFeedback"] as PluginData.AttackFeedback;
-        Traverse.IterateFields(data2, RoundUp);
-        ES3.Save("AttackFeedback", data2, SaveManager.SaveFileName);
-        
-        var data3 = dataDict["DeadProtection"] as PluginData.DeadProtection;
-        Traverse.IterateFields(data3, RoundUp);
-        ES3.Save("DeadProtection", data3, SaveManager.SaveFileName);
-    }
-
-    private static void RoundUp(Traverse traverse) {
-        if (traverse.GetValue() is float value) {
-            traverse.SetValue(MathF.Round(value, 2));
-        }
     }
     
     private static void LoadDefaults() {

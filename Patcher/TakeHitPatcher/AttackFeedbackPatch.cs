@@ -20,14 +20,14 @@ public class AttackFeedbackPatch {
     }
     
     
-    protected static bool TargetCheck(DamageSourceData source, Hitbox instance) {
-        // Ignore if the damage source is not the player
-        if (!source.sourceUnit.isPlayer) return false;
-        // Ignore if the hitbox owner is a breakable, player
-        if (instance.Owner is Breakable || instance.Owner.isPlayer) return false;
+protected static bool TargetCheck(DamageSourceData source, Unit target) {
+    // Ignore if the damage didn't come from a unit (traps, falls) or not from the player
+    if (source.sourceUnit == null || !source.sourceUnit.isPlayer) return false;
+    // Ignore breakables (pots, barrels) and the player
+    if (target is Breakable || target.isPlayer) return false;
 
-        return true;
-    }
+    return true;
+}
     
     //     [HarmonyPrefix, HarmonyPatch(typeof(Hitbox), "TakeHit", new Type[] {typeof(float), typeof(DamageType), typeof(DamageSourceData), typeof(Vector3)})]
     // private static void AddDamageMessage(Hitbox __instance, out float __state) {
