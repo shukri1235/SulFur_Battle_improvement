@@ -1,0 +1,14 @@
+# build output
+bin/
+obj/
+
+# IDE / local files
+.vs/
+*.user
+
+# game and library binaries: never commit
+*.dll
+*.pdb
+
+# game path
+LocalPaths.props
