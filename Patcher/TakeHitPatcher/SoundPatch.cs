@@ -10,36 +10,42 @@ using UnityEngine;
 namespace BattleImprove.Patcher.TakeHitPatcher;
 
 [HarmonyWrapSafe]
-[HarmonyPatch(typeof(Hitbox), "TakeHit", new Type[] {typeof(float), typeof(DamageType), typeof(DamageSourceData), typeof(Vector3)})]
-public class SoundPatch {
+[HarmonyPatch(typeof(Unit), "ReceiveDamage", new Type[] {typeof(float), typeof(DamageSourceData), typeof(Hitmesh.Data), typeof(Vector3?)})]
+public class SoundPatch : AttackFeedbackPatch {
     private static PluginData.AttackFeedback data;
-    
-    private static void Postfix(Hitbox __instance, DamageType damageType, Vector3 collisionPoint) {
+
+    private static void Postfix(Unit __instance, DamageSourceData sourceData, Hitmesh.Data hitbox, Vector3? hitPosition) {
         if (PluginInstance<HitSoundEffect>.Instance == null) return;
         data ??= DataManager.AttackFeedbackData;
-        
-        if (__instance.Owner is Breakable || __instance.Owner.isPlayer) return;
 
-        var target = __instance.GetOwner().gameObject.GetComponent<Npc>();
+        if (!TargetCheck(sourceData, __instance)) return;
+
+        var target = __instance as Npc;
+        if (target == null) return;
 
         if (target.UnitState == UnitState.Dead) return;
         if (!AttackFeedbackPatch.Enemies.Contains(target)) return;
 
         var player = StaticInstance<GameManager>.Instance.PlayerUnit;
-        var distance = Vector3.Distance(player.EyesPosition
-            , target.transform.position);
+        var distance = Vector3.Distance(player.EyesPosition, target.transform.position);
 
-        
-        if (damageType.id == DamageTypes.Critical || __instance.bodyPart.label == "Head") {
-            var soundPosition = Vector3.LerpUnclamped(player.transform.position, collisionPoint, data.indicatorDistanceHeadShoot);
+        // hitPosition can be null now, so fall back to the enemy's position
+        var position = hitPosition ?? target.transform.position;
+
+        // Same parts the game treats as head hits for its hit marker sound
+        var part = hitbox.shapeId.part;
+        var isHeadshot = part == HitboxColliders.Parts.Head || part == HitboxColliders.Parts.Eye;
+
+        if (sourceData.damageType == DamageTypes.Critical || isHeadshot) {
+            var soundPosition = Vector3.LerpUnclamped(player.transform.position, position, data.indicatorDistanceHeadShoot);
             PluginInstance<HitSoundEffect>.Instance.PlayHitSound(soundPosition, true, volume: data.indicatorVolume);
         }
         else {
             if (distance < 20) {
-                var soundPosition = Vector3.LerpUnclamped(player.transform.position, collisionPoint, data.indicatorDistance);
+                var soundPosition = Vector3.LerpUnclamped(player.transform.position, position, data.indicatorDistance);
                 PluginInstance<HitSoundEffect>.Instance.PlayHitSound(soundPosition, false, volume: data.indicatorVolume);
-            }else {
-                var soundPosition = Vector3.LerpUnclamped(player.transform.position, collisionPoint, data.indicatorDistanceFar);
+            } else {
+                var soundPosition = Vector3.LerpUnclamped(player.transform.position, position, data.indicatorDistanceFar);
                 PluginInstance<HitSoundEffect>.Instance.PlayHitSound(soundPosition, false, true, volume: data.indicatorVolume);
             }
         }
