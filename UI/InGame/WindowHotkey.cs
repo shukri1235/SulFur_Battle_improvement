@@ -31,6 +31,7 @@ public class WindowHotkey : WindowBase {
         if (needInput) {
             Event e = Event.current;
             if (e.isKey) {
+                key = e.keyCode;
                 label.DisplayedString = i18n.GetText("Hotkey.current") + " " + key.ToString();
             }
         }
