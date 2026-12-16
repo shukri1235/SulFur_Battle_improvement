@@ -10,29 +10,33 @@ using UnityEngine;
 namespace BattleImprove.Patcher.TakeHitPatcher;
 
 [HarmonyWrapSafe]
-[HarmonyPatch(typeof(Hitbox), "TakeHit", new Type[] {typeof(float), typeof(DamageType), typeof(DamageSourceData), typeof(Vector3)})]
-public class KillMessagePatch : AttackFeedbackPatch{
-    private static void Prefix(Hitbox __instance, out float __state) {
-        __state = __instance.Owner.GetCurrentHealth();
-    }
-    
-    private static void Postfix(Hitbox __instance, ref DamageSourceData source, Vector3 collisionPoint) {
+[HarmonyPatch(typeof(Unit), "ReceiveDamage", new Type[] {typeof(float), typeof(DamageSourceData), typeof(Hitmesh.Data), typeof(Vector3?)})]
+public class KillMessagePatch : AttackFeedbackPatch {
+    private static void Postfix(Unit __instance, DamageSourceData sourceData, Hitmesh.Data hitbox, Vector3? hitPosition) {
         if (PluginInstance<MessageController>.Instance == null) return;
-        if(!TargetCheck(source, __instance)) return;
-        
-        if (IsAlive(__instance.Owner)) return;
-        
-        var distance = Vector3.Distance(StaticInstance<GameManager>.Instance.PlayerUnit.EyesPosition,
-            collisionPoint);
-        var isFarRangeWeapon = source.sourceWeapon.holdableWeightClass is HoldableWeightClass.Rifle or HoldableWeightClass.Sniper;
-        
-        var enemyName = __instance.Owner.SourceName;
-        var weaponName = source.sourceWeapon.weaponDefinition.displayName;
-        var exp = Convert.ToString(__instance.Owner.ExperienceOnKill);
-        
+        if (!TargetCheck(sourceData, __instance)) return;
+
+        if (IsAlive(__instance)) return;
+
+        // hitPosition can be null now, so fall back to the enemy's position
+        var position = hitPosition ?? __instance.transform.position;
+        var distance = Vector3.Distance(StaticInstance<GameManager>.Instance.PlayerUnit.EyesPosition, position);
+
+        // sourceWeapon is null for kills without a weapon (e.g. grenades)
+        var weapon = sourceData.sourceWeapon;
+        var isFarRangeWeapon = weapon != null && (weapon.holdableWeightClass is HoldableWeightClass.Rifle or HoldableWeightClass.Sniper);
+
+        var enemyName = __instance.SourceName;
+        var weaponName = weapon != null ? weapon.weaponDefinition.displayName : "";
+        var exp = Convert.ToString(__instance.ExperienceOnKill);
+
         Plugin.LoggingInfo("KillMessage: " + enemyName + " " + weaponName + " " + exp);
-        
-        PluginInstance<MessageController>.Instance.OnEnemyKill(enemyName, weaponName, exp, __instance.bodyPart.label == "Head", distance > 20 && isFarRangeWeapon);
+
+        // Same parts the game treats as head hits for its hit marker sound
+        var part = hitbox.shapeId.part;
+        var isHeadshot = part == HitboxColliders.Parts.Head || part == HitboxColliders.Parts.Eye;
+
+        PluginInstance<MessageController>.Instance.OnEnemyKill(enemyName, weaponName, exp, isHeadshot, distance > 20 && isFarRangeWeapon);
     }
 
     private static bool IsAlive(Unit unit) {
