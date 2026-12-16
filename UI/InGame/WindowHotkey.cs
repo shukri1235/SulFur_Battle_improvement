@@ -27,10 +27,10 @@ public class WindowHotkey : WindowBase {
         needInput = window.IsDrawing;
     }
 
-    private void Update() {
+    private void OnGUI() {
         if (needInput) {
             Event e = Event.current;
-            if (e.isKey) {
+            if (e.type == EventType.KeyDown && e.keyCode != KeyCode.None) {
                 key = e.keyCode;
                 label.DisplayedString = i18n.GetText("Hotkey.current") + " " + key.ToString();
             }
