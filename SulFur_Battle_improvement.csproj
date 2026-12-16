@@ -9,7 +9,13 @@
     <Version>1.6.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>false</Deterministic>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="UI\UrGUI\UrGUI.Examples\**" />
+  </ItemGroup> <!--Exclude example files from compilation-->
 
   <ItemGroup>
     <Reference Include="BepInEx">
@@ -66,6 +72,10 @@
     </Reference>
     <Reference Include="PerfectRandom.Sulfur.Gameplay">
       <HintPath>$(SulfurDir)\Sulfur_Data\Managed\PerfectRandom.Sulfur.Gameplay.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(SulfurDir)\Sulfur_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
