@@ -27,7 +27,7 @@ public class KillMessagePatch : AttackFeedbackPatch {
         var isFarRangeWeapon = weapon != null && (weapon.holdableWeightClass is HoldableWeightClass.Rifle or HoldableWeightClass.Sniper);
 
         var enemyName = __instance.SourceName;
-        var weaponName = weapon != null ? weapon.weaponDefinition.displayName : "";
+        var weaponName = weapon != null ? weapon.weaponDefinition.displayName : sourceData.damageType.GetAsset().shortLabel;
         var exp = Convert.ToString(__instance.ExperienceOnKill);
 
         Plugin.LoggingInfo("KillMessage: " + enemyName + " " + weaponName + " " + exp);
