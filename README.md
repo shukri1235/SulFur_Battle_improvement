@@ -29,16 +29,18 @@ Every time you gain some experience on current weapon, your second weapon will a
 
 
 ## Configurable
-- In Game config menu, default open key is F1
+- In Game config menu, default open key is F1. Avoid F2: the game uses it to hide the HUD.
 - Volume and distance of the hit sound.
 - Color of the hitmarker.
 - Volume of the kill message.
 - How many weapon durability you will lose when you get your weapon back.
 - The chance of the attachment and enhancement will be lost when you get your weapon back.
+- Damage numbers and kill messages can be turned off separately (`EnableDamageMessage`, `EnableKillMessage`).
 
 ## Game Compatibility
-**Only Latest version of Sulfur is supported.**
-For older version, please try the older released mod.
+Tested on SULFUR **1.1.0** with BepInEx 5.4.23.6.
+**Only the latest version of Sulfur is supported.**
+For older versions, please try an older release of the mod.
 
 ## Manual Installation
 1. Download ant install the bepinex 5 from [github](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.2)
@@ -52,11 +54,14 @@ For older version, please try the older released mod.
 - ~~Loot light beam~~ Done
 - Remove Friendly Fire
 
-# Know Issue
-Currently only able to record player's bullet damage. Other type of damage date not include the damage source, therefore it will take more work to try to record it.
+# Known Issue
+- Bullet, melee and grenade damage are shown. Damage over time (burning, poison and so on) hasn't been tested yet.
+- With bullets passing through dead bodies, shooting a corpse no longer moves it or blows it apart.
 
 # Copyright
 Audio/Texture: Electronic Arts, DICE
 
 UI library: Hirashi3630/UrGUI
+
+SULFUR 1.1.0 port: shukri1235
 
