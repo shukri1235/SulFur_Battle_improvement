@@ -39,7 +39,6 @@ Every time you gain some experience on current weapon, your second weapon will a
 
 ## Game Compatibility
 Tested on SULFUR **1.1.0** with BepInEx 5.4.23.6.
-**Only the latest version of Sulfur is supported.**
 For older versions, please try an older release of the mod.
 
 ## Manual Installation
