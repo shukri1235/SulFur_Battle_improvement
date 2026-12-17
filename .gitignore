@@ -12,3 +12,6 @@ obj/
 
 # game path
 LocalPaths.props
+
+# assets bundle
+Assets/
