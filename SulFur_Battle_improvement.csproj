@@ -4,7 +4,8 @@
 
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <AssemblyName>SulFur_Battle_improvement</AssemblyName>
+    <AssemblyName>BattleImprove</AssemblyName>
+    <RootNamespace>BattleImprove</RootNamespace>
     <Description>SULFUR Battle Improvement Mod</Description>
     <Version>1.6.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -86,6 +87,17 @@
       <HintPath>$(SulfurDir)\Sulfur_Data\Managed\Unity.InputSystem.dll</HintPath>
       <Private>false</Private>
     </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Menu text: follows BattleImprove.Lang.English.lang or other language file -->
+    <EmbeddedResource Include="Lang\*.lang" />
+    <!-- Original mod's asset bundle, extracted from release dll (gitignored) -->
+    <EmbeddedResource Include="Assets\battle_improve" Condition="Exists('Assets\battle_improve')" />
+    <!-- Debug builds load the bundle as a file next to the DLL, so added it there too -->
+    <None Include="Assets\battle_improve" Condition="Exists('Assets\battle_improve')" CopyToOutputDirectory="PreserveNewest" />
+    <!-- UrGUI is compiled into the DLL, so its default skin has to be embedded here too -->
+    <EmbeddedResource Include="UI\UrGUI\UrGUI\Skins\main" LogicalName="UrGUI.Skins.main" />
   </ItemGroup>
 
 </Project>
