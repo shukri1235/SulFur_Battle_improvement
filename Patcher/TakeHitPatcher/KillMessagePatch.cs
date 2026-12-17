@@ -40,15 +40,12 @@ public class KillMessagePatch : AttackFeedbackPatch {
     }
 
     private static bool IsAlive(Unit unit) {
-        bool isAliveOrIncapacitated = unit.UnitState is UnitState.Alive or UnitState.Incapacitated;
-        if (isAliveOrIncapacitated) {
-            return true;
-        }
+        if (unit.UnitState is UnitState.Alive or UnitState.Incapacitated) return true;
 
-        if (unit.LastDamagedBy.sourceUnit == null) return true;
-        
-        // If the unit is already killed, return true. used to make sure the kill feedback is only shown once
-        if (AttackFeedbackPatch.KilledEnemies.Contains(unit) || !unit.LastDamagedBy.sourceUnit) return true;
+        // TargetCheck already confirmed the player made this hit, so we don't need LastDamagedBy
+        // (the game doesn't set it for hits without a weapon, like grenades).
+        // Only show the kill banner once per enemy.
+        if (AttackFeedbackPatch.KilledEnemies.Contains(unit)) return true;
         AttackFeedbackPatch.KilledEnemies.Add(unit);
         return false;
     }
