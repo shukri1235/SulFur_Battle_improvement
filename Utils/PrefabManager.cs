@@ -5,6 +5,8 @@ using System.Reflection;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Linq;
+using TMPro;
 
 namespace BattleImprove.Utils;
 
@@ -55,6 +57,7 @@ public static class PrefabManager {
     }
     
     internal static void LoadAttackFeedbackPrefab() {
+        FixFonts();
         Plugin.IndicatorGameObject = LoadPrefab("AttackFeedback", Plugin.PluginGameObject);
         LoadKillMessageStyle(DataManager.KillMessageStyle[DataManager.AttackFeedbackData.messageStyle]);
     }
@@ -64,5 +67,31 @@ public static class PrefabManager {
             Object.Destroy(PluginInstance<MessageController>.Instance.gameObject);
         }
         LoadPrefab(style, Plugin.IndicatorGameObject);
+    }
+
+    private static bool fontsFixed;
+
+    // The bundle uses an older TextMeshPro, so its fonts can't be used by the game
+    // version (TMP throws NullReferenceExceptions when it draws the text). Give every text in
+    // the bundle's prefabs one of the game's own fonts instead. Runs once.
+    private static void FixFonts() {
+        if (fontsFixed || AssetBundle == null) return;
+
+        var font = TMP_Settings.defaultFontAsset;
+        if (font == null) {
+            font = Resources.FindObjectsOfTypeAll<TMP_FontAsset>().FirstOrDefault();
+        }
+        if (font == null) {
+            Plugin.LoggingInfo("No TextMeshPro font found, kill message text may not show.");
+            return;
+        }
+
+        foreach (var prefab in AssetBundle.LoadAllAssets<GameObject>()) {
+            foreach (var text in prefab.GetComponentsInChildren<TMP_Text>(true)) {
+                text.font = font;
+            }
+        }
+        fontsFixed = true;
+        Plugin.LoggingInfo("Kill message fonts replaced with " + font.name);
     }
 }
