@@ -95,8 +95,7 @@
     <!-- Original mod's asset bundle, extracted from release dll (gitignored) -->
     <EmbeddedResource Include="Assets\battle_improve" Condition="Exists('Assets\battle_improve')" />
     <!-- Debug builds load the bundle as a file next to the DLL, so added it there too -->
-    <None Include="Assets\battle_improve" Condition="Exists('Assets\battle_improve')" CopyToOutputDirectory="PreserveNewest" />
-    <!-- UrGUI is compiled into the DLL, so its default skin has to be embedded here too -->
+    <None Include="Assets\battle_improve" Condition="Exists('Assets\battle_improve')" CopyToOutputDirectory="PreserveNewest" Link="battle_improve" />    <!-- UrGUI is compiled into the DLL, so its default skin has to be embedded here too -->
     <EmbeddedResource Include="UI\UrGUI\UrGUI\Skins\main" LogicalName="UrGUI.Skins.main" />
   </ItemGroup>
 
