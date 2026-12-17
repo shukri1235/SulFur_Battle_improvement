@@ -83,12 +83,15 @@ public class MessageController : PluginInstance<MessageController> {
     protected void Update() {
         UpdateTotalDamage();
 
-        if (isShowing && (timer += Time.deltaTime) > 5f) {
-            // Hide the damage info after 5 seconds
+        // Nothing on screen so nothing to time
+        if (!isShowing && !gameobjectTotalDamage.activeSelf) return;
+
+        if ((timer += Time.deltaTime) > 5f) {
+            // Hide the damage total 5 seconds after the last hit, even if nothing was killed
             this.ResetDamageCounter();
-            
-            // And hide the message
-            HideMessage();
+
+            // And hide the kill banner if it's showing
+            if (isShowing) HideMessage();
         }
     }
     
