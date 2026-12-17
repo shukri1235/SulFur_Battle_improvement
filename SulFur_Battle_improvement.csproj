@@ -10,12 +10,11 @@
     <Version>1.6.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Deterministic>false</Deterministic>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Remove="UI\UrGUI\UrGUI.Examples\**" />
+    <Compile Remove="UI\UrGUI\UrGUI\Properties\AssemblyInfo.cs" />
   </ItemGroup> <!--Exclude example files from compilation-->
 
   <ItemGroup>
