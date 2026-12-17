@@ -112,10 +112,8 @@ public class Plugin : BaseUnityPlugin {
         
         // BF
         if (BattleImprove.Config.EnableSoundFeedback.Value) Harmony.PatchAll(typeof(SoundPatch));
-        if (BattleImprove.Config.EnableDamageMessage.Value) {
-            Harmony.PatchAll(typeof(DamageInfoPatch));
-            Harmony.PatchAll(typeof(KillMessagePatch));
-        }
+        if (BattleImprove.Config.EnableDamageMessage.Value) Harmony.PatchAll(typeof(DamageInfoPatch));
+        if (BattleImprove.Config.EnableKillMessage.Value) Harmony.PatchAll(typeof(KillMessagePatch));
         if (BattleImprove.Config.EnableXCrossHair.Value) Harmony.PatchAll(typeof(CrossHairPatch));
         
         LoggingInfo("Patching complete!");
