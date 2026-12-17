@@ -17,7 +17,6 @@ public class Config {
     internal static ConfigEntry<bool> EnableLoopDropVFX;
     internal static ConfigEntry<bool> EnableDeadProtection;
     
-    internal static ConfigEntry<bool> ReverseMouseScroll;
     
     
     internal static ConfigEntry<float> Proportion;
@@ -26,7 +25,6 @@ public class Config {
         Plugin.LoggingInfo("Loading Config...");
         ToggleConfigInit(cfg);
         ExpShareConfigInit(cfg);
-        OtherConfigInit(cfg);
         Plugin.LoggingInfo("Config Loaded.");
     }
 
@@ -45,7 +43,4 @@ public class Config {
         Proportion = cfg.Bind("ExpShare/经验共享", "Proportion", 0.5f, "The proportion of experience shared to second weapon/共享给第二把武器的经验比例");
     }
     
-    private static void OtherConfigInit(ConfigFile cfg) {
-        ReverseMouseScroll = cfg.Bind("Other/其他", "ReverseMouseScroll", true, "Reverse mouse scroll direction/反转鼠标滚轮方向");
-    }
 }
