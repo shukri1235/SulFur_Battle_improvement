@@ -63,5 +63,5 @@ Audio/Texture: Electronic Arts, DICE
 
 UI library: Hirashi3630/UrGUI
 
-SULFUR 1.1.0 port: shukri1235
+SULFUR 1.1.0 port (Dec 2026): shukri1235
 
