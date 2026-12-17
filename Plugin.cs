@@ -109,15 +109,11 @@ public class Plugin : BaseUnityPlugin {
         if (BattleImprove.Config.EnableDeadUnitCollision.Value) Harmony.PatchAll(typeof(RemoveDeadBodyCollisionTranspiler));
         if (BattleImprove.Config.EnableDeadProtection.Value) Harmony.PatchAll(typeof(DeadProtection));
 
-        // Other
-        if (BattleImprove.Config.ReverseMouseScroll.Value) Harmony.PatchAll(typeof(MouseScrollTranspiler));
         
         // BF
         if (BattleImprove.Config.EnableSoundFeedback.Value) Harmony.PatchAll(typeof(SoundPatch));
-        if (BattleImprove.Config.EnableDamageMessage.Value) {
-            Harmony.PatchAll(typeof(DamageInfoPatch));
-            Harmony.PatchAll(typeof(KillMessagePatch));
-        }
+        if (BattleImprove.Config.EnableDamageMessage.Value) Harmony.PatchAll(typeof(DamageInfoPatch));
+        if (BattleImprove.Config.EnableKillMessage.Value) Harmony.PatchAll(typeof(KillMessagePatch));
         if (BattleImprove.Config.EnableXCrossHair.Value) Harmony.PatchAll(typeof(CrossHairPatch));
         
         LoggingInfo("Patching complete!");

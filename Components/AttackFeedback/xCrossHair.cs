@@ -13,6 +13,8 @@ public class xCrossHair : PluginInstance<xCrossHair> {
         data = DataManager.AttackFeedbackData;
         
         images = GetComponentsInChildren<Image>();
+        // Hide the marker until the first hit, so it doesn't flash when the game launches (cosmetic fix)
+        SetImagesEnabled(false);
     }
 
     public void StartTrigger(string type) {
@@ -28,13 +30,22 @@ public class xCrossHair : PluginInstance<xCrossHair> {
     }
 
     private void HitTrigger() {
+        SetImagesEnabled(true);
         crossHairAnim.SetTrigger("Hit");
         this.SetHitColor();
     }
 
+
     private void KillTrigger() {
+        SetImagesEnabled(true);
         crossHairAnim.SetTrigger("Kill");
         this.SetKillColor();
+    }
+
+    private void SetImagesEnabled(bool enabled) {
+        foreach (var image in images) {
+            image.enabled = enabled;
+        }
     }
 
     private void SetHitColor() {

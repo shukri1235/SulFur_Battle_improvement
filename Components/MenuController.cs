@@ -90,8 +90,9 @@ public class MenuController : PluginInstance<MenuController> {
     public void Pause(bool state) {
         var manager = StaticInstance<GameManager>.Instance;
         if (manager == null) return;
-        manager.ModifyCursorState(LockStatePadlock.Paused, state);
-        manager.ModifyControllerLock(LockStatePadlock.Paused, state);
+        // Exclusive padlock so it doesn't share it with pause menu padlock when closing mod menu.
+        manager.ModifyCursorState(LockStatePadlock.DevTools, state);
+        manager.ModifyControllerLock(LockStatePadlock.DevTools, state);
     }
     
     public void OpenSubWindow(string name, bool closeCurrent = true) {
